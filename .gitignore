@@ -1,0 +1,64 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+/npm
+/vite_react_shadcn_ts@0.0.0
+
+# Testes
+playwright-report/
+test-results/
+e2e/.state/
+
+# Segredos locais
+.env
+.env.*
+!.env.example
+
+# Claude / assistentes de IA (nunca vão para o repositório)
+.claude/
+.claude*
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+.cursor/
+.cursorrules
+.windsurfrules
+.aider*
+.github/copilot-instructions.md
+
+# Ambiente e segredos (só .env.example é versionado)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+supabase/.temp/
+supabase/.branches/
+
+# Dados e ficheiros pessoais (ficam só no teu computador)
+private/
+*.local
+
+# Ficheiros gerados pelo TypeScript
+*.tsbuildinfo

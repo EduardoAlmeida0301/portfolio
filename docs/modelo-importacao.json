@@ -1,0 +1,281 @@
+{
+  "_comentario_como_usar": "MODELO DE IMPORTAÇÃO DO CONTEÚDO DO SITE. Este ficheiro tem TODO o conteúdo que se pode personalizar, já preenchido com exemplos. Para o usar: (1) substitui os exemplos pelo teu conteúdo; (2) entra no painel /admin, abre 'Versões' e carrega em 'Importar (JSON)'; (3) o conteúdo entra como rascunho, sem mexer no site; revê-o e carrega em 'Guardar'. Ao guardar, o que estava no site fica guardado como uma versão anterior, por isso nunca se perde nada e podes voltar atrás.",
+  "_comentario_regras": "REGRAS GERAIS. Todos os campos que não digam 'opcional' são OBRIGATÓRIOS e não podem ficar vazios. Os limites ('máx.') contam caracteres, incluindo espaços; espaços no início e no fim são ignorados. Todas as chaves que começam por _comentario são notas para quem edita o ficheiro: são ignoradas ao importar, não aparecem no site e podes apagá-las à vontade. Não apagues nem renomeies as outras chaves (como 'title' ou 'hero'), senão a importação é recusada. Não ponhas vírgulas a mais no fim de uma linha, e usa sempre aspas duplas (\"). O ficheiro não pode ter mais de 512 KB, e o conteúdo em si (sem as notas) não pode passar os 256 KB.",
+  "_comentario_imagens": "IMAGENS E FICHEIROS. Onde o ficheiro pedir uma imagem ou um documento, podes usar: (a) um endereço completo que comece por https:// (por exemplo https://exemplo.pt/foto.jpg); ou (b) um caminho do próprio site que comece por / (por exemplo /projects/foto.png), que só funciona se o ficheiro já estiver no site. Não são aceites endereços http:// (sem o s), data:, nem caminhos com '..'. Para enviar uma imagem do teu computador, usa o painel /admin (os campos de imagem têm o botão de carregar, até 4 MB; formatos JPG, PNG, WebP ou GIF; documentos em PDF) e depois copia o endereço que lá aparece. Os exemplos abaixo usam imagens de demonstração que já existem no site; troca-as pelas tuas.",
+
+  "schemaVersion": 1,
+  "_comentario_schemaVersion": "Número do formato deste ficheiro. Tem de ser sempre 1. Não mudes.",
+
+  "meta": {
+    "_comentario_meta": "INFORMAÇÃO DA PÁGINA. É o que aparece no separador do navegador e nos resultados do Google ou ao partilhar o link.",
+    "_comentario_title": "Título que aparece no separador do navegador e no Google. Máx. 120 caracteres. Exemplo: 'Maria Silva | Programadora Full-Stack'.",
+    "title": "Alex Morgan | Full-Stack Developer",
+    "_comentario_description": "Frase curta que o Google mostra por baixo do título (e que aparece ao partilhar o site). Máx. 300 caracteres. Descreve quem és e o que o site tem.",
+    "description": "Portfolio of Alex Morgan, a full-stack developer: projects, experience and skills.",
+    "_comentario_author": "O teu nome, tal como queres que conste como autor da página. Máx. 100 caracteres.",
+    "author": "Alex Morgan"
+  },
+
+  "branding": {
+    "_comentario_branding": "MARCA. O pequeno logótipo de texto no canto superior esquerdo do site.",
+    "_comentario_initials": "As tuas iniciais, mostradas como logótipo no menu (o ponto final colorido é acrescentado automaticamente). Máx. 6 caracteres. Exemplo: 'AM'.",
+    "initials": "AM"
+  },
+
+  "hero": {
+    "_comentario_hero": "TOPO DO SITE (a primeira coisa que o visitante vê, em ecrã grande).",
+    "_comentario_greeting": "Pequena saudação por cima do teu nome. Máx. 60 caracteres. Exemplo: 'Hello, I'm' (fica 'Hello, I'm Alex Morgan.').",
+    "greeting": "Hello, I'm",
+    "_comentario_name": "O teu nome, em letras grandes. Máx. 80 caracteres.",
+    "name": "Alex Morgan",
+    "_comentario_role": "A tua profissão ou o que fazes, por baixo do nome. Máx. 120 caracteres. Exemplo: 'Full-Stack Developer & Computer Science Student'.",
+    "role": "Full-Stack Developer",
+    "_comentario_tagline": "Frase de apresentação, uma ou duas linhas que resumem o que fazes. Máx. 400 caracteres.",
+    "tagline": "I design and build fast, accessible web products, from the database to the last pixel."
+  },
+
+  "navigation": [
+    {
+      "_comentario_navigation": "MENU DE NAVEGAÇÃO (a barra no topo). Cada bloco { } é uma ligação do menu. Mínimo 1, máximo 8. Podes repetir o bloco para acrescentar mais ligações, ou apagar blocos para ter menos. A ordem aqui é a ordem no menu.",
+      "_comentario_label": "Texto que aparece no menu. Máx. 30 caracteres.",
+      "label": "About",
+      "_comentario_target": "Para onde a ligação leva. Só pode ser uma destas 4 palavras exatas: 'about' (secção Sobre mim), 'journey' (Percurso), 'projects' (Projetos) ou 'contact' (Contacto).",
+      "target": "about"
+    },
+    { "label": "Journey", "target": "journey" },
+    { "label": "Projects", "target": "projects" },
+    { "label": "Contact", "target": "contact" }
+  ],
+
+  "sections": {
+    "_comentario_sections": "TÍTULOS DAS SECÇÕES. Cada secção do site tem um pequeno sobretítulo, um título e uma parte destacada em cor. Por exemplo, eyebrow 'Portfolio' + title 'Featured' + highlight 'projects' mostra 'PORTFOLIO' por cima e 'Featured projects' com a última palavra a verde. Todos estes campos são obrigatórios e têm máx. 60 caracteres (o sobretítulo, 40).",
+    "about": {
+      "_comentario_about": "Título da secção 'Sobre mim' (a que tem a tua fotografia e a tua história).",
+      "_comentario_eyebrow": "Sobretítulo: palavra pequena, em letras maiúsculas, por cima do título. Máx. 40 caracteres.",
+      "eyebrow": "About Me",
+      "_comentario_title": "Primeira parte do título, a cor normal. Máx. 60 caracteres.",
+      "title": "Who",
+      "_comentario_highlight": "Segunda parte do título, mostrada em cor de destaque. Máx. 60 caracteres.",
+      "highlight": "I am"
+    },
+    "journey": {
+      "_comentario_journey": "Título da secção 'Percurso' (a linha do tempo com experiência, estudos, etc.).",
+      "_comentario_eyebrow": "Sobretítulo: palavra pequena, em letras maiúsculas, por cima do título. Máx. 40 caracteres.",
+      "eyebrow": "Journey",
+      "_comentario_title": "Primeira parte do título, a cor normal. Máx. 60 caracteres.",
+      "title": "My",
+      "_comentario_highlight": "Segunda parte do título, mostrada em cor de destaque. Máx. 60 caracteres.",
+      "highlight": "career path"
+    },
+    "projects": {
+      "_comentario_projects": "Título da secção 'Projetos' (a lista de cartões dos teus projetos).",
+      "_comentario_eyebrow": "Sobretítulo: palavra pequena, em letras maiúsculas, por cima do título. Máx. 40 caracteres.",
+      "eyebrow": "Portfolio",
+      "_comentario_title": "Primeira parte do título, a cor normal. Máx. 60 caracteres.",
+      "title": "Featured",
+      "_comentario_highlight": "Segunda parte do título, mostrada em cor de destaque. Máx. 60 caracteres.",
+      "highlight": "projects"
+    },
+    "contact": {
+      "_comentario_contact": "Título da secção 'Contacto'. Esta tem um campo extra, o texto, no fim.",
+      "_comentario_eyebrow": "Sobretítulo: palavra pequena, em letras maiúsculas, por cima do título. Máx. 40 caracteres.",
+      "eyebrow": "Contact",
+      "_comentario_title": "Primeira parte do título, a cor normal. Máx. 60 caracteres.",
+      "title": "Get in",
+      "_comentario_highlight": "Segunda parte do título, mostrada em cor de destaque. Máx. 60 caracteres.",
+      "highlight": "touch",
+      "_comentario_text": "Parágrafo por baixo do título da secção Contacto, a convidar o visitante a falar contigo. Máx. 400 caracteres.",
+      "text": "I'm open to new opportunities and interesting projects. Send me a message and I'll get back to you soon."
+    }
+  },
+
+  "about": {
+    "_comentario_about": "SECÇÃO 'SOBRE MIM': fotografia, história, competências e números.",
+    "photo": {
+      "_comentario_photo": "A tua fotografia, mostrada na secção Sobre mim (endereço e descrição).",
+      "_comentario_src": "Endereço da fotografia (ver a nota IMAGENS no início do ficheiro). Fica melhor uma imagem quadrada ou na vertical.",
+      "src": "/demo/avatar.svg",
+      "_comentario_alt": "Descrição da fotografia em palavras, para quem usa leitor de ecrã e para quando a imagem não carrega. Máx. 160 caracteres. Exemplo: 'Photo of Alex Morgan smiling'.",
+      "alt": "Photo of Alex Morgan"
+    },
+    "story": {
+      "_comentario_story": "O cartão com a tua história.",
+      "_comentario_title": "Título do cartão. Máx. 60 caracteres.",
+      "title": "My Story",
+      "_comentario_paragraphs": "Os parágrafos da tua história, por ordem. Cada texto entre aspas é um parágrafo. Entre 1 e 12 parágrafos, máx. 1500 caracteres cada. Separa-os com vírgulas.",
+      "paragraphs": [
+        "I'm a full-stack developer who loves the point where clean engineering meets thoughtful design.",
+        "Outside of work I mentor beginners, contribute to open source and care a lot about accessibility and testing."
+      ]
+    },
+    "hardSkills": {
+      "_comentario_hardSkills": "Cartão das competências técnicas (linguagens, ferramentas, tecnologias).",
+      "_comentario_title": "Título do cartão. Máx. 60 caracteres.",
+      "title": "Hard Skills",
+      "_comentario_description": "Frase curta por baixo do título. Máx. 200 caracteres.",
+      "description": "Technical proficiencies and tools I work with",
+      "_comentario_items": "Lista das competências, uma por entrada, cada uma máx. 60 caracteres. Até 60 competências. Aparecem como etiquetas pela ordem em que as escreveres. A lista pode ficar vazia ([]).",
+      "items": ["TypeScript", "React", "Node.js", "PostgreSQL", "Docker"]
+    },
+    "softSkills": {
+      "_comentario_softSkills": "Cartão das competências pessoais (comunicação, trabalho em equipa, etc.). Funciona exatamente como o das competências técnicas.",
+      "_comentario_title": "Título do cartão. Máx. 60 caracteres.",
+      "title": "Soft Skills",
+      "_comentario_description": "Frase curta por baixo do título. Máx. 200 caracteres.",
+      "description": "Interpersonal abilities that enhance collaboration",
+      "_comentario_items": "Lista das competências, cada uma máx. 60 caracteres, até 60. Pode ficar vazia ([]).",
+      "items": ["Problem Solving", "Clear Communication", "Teamwork"]
+    },
+    "quickFacts": [
+      {
+        "_comentario_quickFacts": "NÚMEROS EM DESTAQUE (os quadradinhos por baixo da tua história). Cada bloco { } é um número. Máximo 4 blocos; podes ter menos, ou nenhum ([]).",
+        "_comentario_value": "O número ou valor grande. Máx. 20 caracteres. Exemplos: '7', '3rd', '17/20'.",
+        "value": "5+",
+        "_comentario_label": "O que esse valor significa, por baixo. Máx. 40 caracteres. Exemplos: 'Projects Shipped', 'Years of Experience'.",
+        "label": "Years of Experience"
+      },
+      { "value": "12", "label": "Projects Shipped" }
+    ]
+  },
+
+  "timeline": [
+    {
+      "_comentario_timeline": "PERCURSO (linha do tempo: trabalho, estudos, prémios, atividades). Cada bloco { } é um acontecimento. Até 40 blocos. Podes repetir o bloco para acrescentar mais e podes ter nenhum ([]). Por ordem, aparecem de cima para baixo, por isso põe o mais recente primeiro.",
+      "_comentario_id": "Identificador único deste acontecimento, para uso interno do site. Só letras, números e hífenes, sem espaços nem acentos (exemplo: 'junior-developer-2026'). Máx. 80 caracteres. Não pode haver dois acontecimentos com o mesmo identificador.",
+      "id": "junior-developer-2026",
+      "_comentario_year": "Ano ou intervalo mostrado ao lado do acontecimento. Máx. 20 caracteres. Exemplos: '2026', '2024 – 2026', 'Present'.",
+      "year": "2026",
+      "_comentario_title": "Título do acontecimento (o cargo, o curso, o prémio…). Máx. 120 caracteres.",
+      "title": "Junior Developer",
+      "_comentario_company": "Onde aconteceu: empresa, escola, evento. Máx. 120 caracteres.",
+      "company": "Example Labs",
+      "_comentario_description": "Resumo curto que aparece no cartão. Máx. 500 caracteres.",
+      "description": "Building features across the stack for a product used by thousands of people.",
+      "_comentario_type": "Tipo de acontecimento. Só pode ser uma destas palavras exatas: 'work' (trabalho), 'education' (estudos), 'achievement' (conquista ou prémio) ou 'activity' (atividade ou voluntariado). Define a etiqueta e o ícone.",
+      "type": "work",
+      "_comentario_hidden": "OPCIONAL. Escreve true para esconder este acontecimento do site sem o apagar (útil para o mostrares mais tarde). Se não quiseres esconder, apaga esta linha ou escreve false.",
+      "hidden": false,
+      "popup": {
+        "_comentario_popup": "OPCIONAL. Janela com mais detalhes que abre quando o visitante clica no acontecimento. Se não quiseres janela, apaga o bloco 'popup' inteiro. Todos os campos dentro dela são opcionais.",
+        "_comentario_startDate": "OPCIONAL. Data de início, em texto livre. Máx. 40 caracteres. Exemplo: 'Jun 2026'.",
+        "startDate": "Jun 2026",
+        "_comentario_endDate": "OPCIONAL. Data de fim, em texto livre. Máx. 40 caracteres. Exemplo: 'Present'.",
+        "endDate": "Present",
+        "_comentario_location": "OPCIONAL. Localização. Máx. 120 caracteres. Exemplo: 'Porto, Portugal'.",
+        "location": "Porto, Portugal",
+        "_comentario_summary": "OPCIONAL. Texto mais longo sobre o acontecimento. Máx. 2000 caracteres.",
+        "summary": "Working in a small product team, shipping features end to end and improving test coverage.",
+        "_comentario_hardSkills": "OPCIONAL. Competências técnicas usadas aqui. Até 30, cada uma máx. 60 caracteres.",
+        "hardSkills": ["TypeScript", "React", "PostgreSQL"],
+        "_comentario_softSkills": "OPCIONAL. Competências pessoais usadas aqui. Até 30, cada uma máx. 60 caracteres.",
+        "softSkills": ["Teamwork", "Ownership"],
+        "_comentario_highlights": "OPCIONAL. Pontos de destaque (conquistas, resultados). Até 20, cada um máx. 300 caracteres.",
+        "highlights": ["Cut the dashboard load time by 40%", "Introduced end-to-end tests to the team"],
+        "_comentario_image": "OPCIONAL. Imagem mostrada na janela (ver a nota IMAGENS no início do ficheiro). Se não quiseres imagem, apaga esta linha.",
+        "image": "/projects/placeholder-new-project.svg"
+      }
+    },
+    {
+      "id": "bsc-computer-science",
+      "year": "2023 – 2026",
+      "title": "BSc in Computer Science",
+      "company": "Example University",
+      "description": "Degree focused on software engineering, databases and algorithms.",
+      "type": "education"
+    }
+  ],
+
+  "projects": [
+    {
+      "_comentario_projects": "PROJETOS. Cada bloco { } é um projeto, mostrado como cartão na página inicial e com página própria. Até 40 projetos; podes repetir o bloco para acrescentar mais e podes ter nenhum ([]). Os projetos aparecem pela ordem em que estiverem aqui.",
+      "_comentario_id": "Identificador único do projeto. É usado no endereço da página do projeto (por exemplo, 'o-meu-projeto' dá o-teu-site.pt/project/o-meu-projeto). Só letras, números e hífenes, sem espaços nem acentos. Máx. 80 caracteres. Não pode haver dois projetos com o mesmo identificador, e mudá-lo depois altera o link do projeto.",
+      "id": "task-tracker",
+      "_comentario_title": "Nome do projeto. Máx. 120 caracteres.",
+      "title": "Task Tracker",
+      "_comentario_shortDescription": "Descrição curta, mostrada no cartão do projeto. Máx. 400 caracteres.",
+      "shortDescription": "A simple, fast task manager with offline support and shared boards.",
+      "_comentario_fullDescription": "Descrição completa, mostrada na página do projeto. Máx. 6000 caracteres. Podes usar mais do que um parágrafo (separa com \\n\\n).",
+      "fullDescription": "Task Tracker is a web app for small teams to plan their week.\n\nIt works offline, syncs when the connection returns and keeps every change in a history.",
+      "_comentario_tags": "Tecnologias usadas, como etiquetas no cartão e na página. Até 20, cada uma máx. 40 caracteres. Pode ficar vazia ([]).",
+      "tags": ["TypeScript", "React", "PostgreSQL"],
+      "_comentario_image": "Imagem do cartão do projeto (a que aparece na lista) — ver a nota IMAGENS no início do ficheiro. Obrigatória.",
+      "image": "/projects/placeholder-new-project.svg",
+      "_comentario_gallery": "Galeria de imagens da página do projeto, pela ordem em que aparecem (a primeira é a que abre em grande). Até 30 imagens. Pode ficar vazia ([]).",
+      "gallery": ["/projects/placeholder-new-project.svg"],
+      "_comentario_features": "Principais funcionalidades, uma frase por entrada, aparecem numa lista na página do projeto. Até 20, cada uma máx. 300 caracteres. Pode ficar vazia ([]).",
+      "features": ["Works offline and syncs automatically", "Shared boards with real-time updates"],
+      "_comentario_githubUrl": "OPCIONAL. Endereço do código no GitHub, completo e a começar por https://. Se não tiveres, apaga esta linha.",
+      "githubUrl": "https://github.com/exemplo/task-tracker",
+      "_comentario_liveUrl": "OPCIONAL. Endereço onde o projeto pode ser experimentado online, a começar por https://. Se não tiveres, apaga esta linha.",
+      "liveUrl": "https://task-tracker.example.com",
+      "_comentario_userManualUrl": "OPCIONAL. Ligação para um manual do utilizador (por exemplo um PDF): um endereço https:// ou um caminho como /manual.pdf. Se não tiveres, apaga esta linha.",
+      "userManualUrl": "https://example.com/manual.pdf",
+      "_comentario_hidden": "OPCIONAL. Escreve true para esconder este projeto do site sem o apagar. Se não quiseres esconder, apaga esta linha ou escreve false.",
+      "hidden": false
+    }
+  ],
+
+  "contact": {
+    "_comentario_contact": "CONTACTOS: os ícones de redes e contacto (no topo do site e na secção Contacto).",
+    "links": [
+      {
+        "_comentario_links": "Cada bloco { } é um contacto. Máximo 4, e cada tipo só pode aparecer uma vez. Podes apagar os que não queres mostrar.",
+        "_comentario_platform": "Tipo de contacto. Só pode ser uma destas palavras exatas: 'github', 'linkedin', 'email' ou 'cv'. Define o ícone. Cada uma só pode aparecer uma vez.",
+        "platform": "github",
+        "_comentario_url": "Para onde o contacto leva. Para github e linkedin: o endereço completo (https://...). Para email: 'mailto:' seguido do teu email, sem espaços (mailto:o.teu@email.com). Para cv: o endereço https:// do teu CV em PDF, ou um caminho como /cv.pdf.",
+        "url": "https://github.com/exemplo",
+        "_comentario_label": "Nome do contacto, mostrado no cartão (por exemplo 'GitHub'). Máx. 30 caracteres.",
+        "label": "GitHub",
+        "_comentario_handle": "OPCIONAL. Texto pequeno por baixo do nome, como o teu utilizador ('@alexmorgan') ou 'View CV'. Máx. 80 caracteres. Se não preencheres, no email aparece o próprio endereço e nos outros o nome do contacto.",
+        "handle": "@exemplo"
+      },
+      { "platform": "linkedin", "url": "https://www.linkedin.com/in/exemplo/", "label": "LinkedIn", "handle": "in/exemplo" },
+      { "platform": "email", "url": "mailto:alex.morgan@example.com", "label": "Email" },
+      { "platform": "cv", "url": "/demo/cv.pdf", "label": "CV", "handle": "View CV" }
+    ]
+  },
+
+  "footer": {
+    "_comentario_footer": "RODAPÉ (a linha final de cada página).",
+    "_comentario_text": "Texto do rodapé. Máx. 200 caracteres. Se escreveres {year}, o site troca-o automaticamente pelo ano atual (assim nunca ficas com o ano desatualizado). Exemplo: '© {year} Alex Morgan'.",
+    "text": "© {year} Alex Morgan. All rights reserved."
+  },
+
+  "ui": {
+    "_comentario_ui": "TEXTOS DE BOTÕES E ETIQUETAS. São pequenas frases fixas espalhadas pelo site. Se mudares a língua do site, traduz também estas. Todas são obrigatórias, e o máximo de cada uma está indicado. Escreve em texto simples.",
+    "_comentario_getInTouch": "Botão do menu que leva à secção Contacto. Máx. 40 caracteres.",
+    "getInTouch": "Get in Touch",
+    "_comentario_scroll": "Pequena indicação por baixo do topo do site para o visitante descer. Máx. 30 caracteres.",
+    "scroll": "Scroll",
+    "_comentario_backToProjects": "Ligação, na página de um projeto, para voltar à lista de projetos. Máx. 60 caracteres.",
+    "backToProjects": "Back to Projects",
+    "_comentario_aboutProject": "Título do bloco que descreve o projeto, na página do projeto. Máx. 60 caracteres.",
+    "aboutProject": "About the Project",
+    "_comentario_keyFeatures": "Título da lista de funcionalidades, na página do projeto. Máx. 60 caracteres.",
+    "keyFeatures": "Key Features",
+    "_comentario_technologies": "Título da lista de tecnologias, na página do projeto. Máx. 60 caracteres.",
+    "technologies": "Technologies",
+    "_comentario_viewManual": "Botão que abre o manual do utilizador do projeto. Máx. 60 caracteres.",
+    "viewManual": "View User Manual",
+    "_comentario_liveDemo": "Botão que abre a demonstração online do projeto. Máx. 60 caracteres.",
+    "liveDemo": "Live Demo",
+    "_comentario_viewRepository": "Botão que abre o código do projeto no GitHub. Máx. 60 caracteres.",
+    "viewRepository": "View Repository",
+    "_comentario_projectNotFound": "Mensagem mostrada quando alguém abre o link de um projeto que não existe. Máx. 80 caracteres.",
+    "projectNotFound": "Project not found",
+    "_comentario_timelineHardSkills": "Título da lista de competências técnicas dentro da janela de um acontecimento do percurso. Máx. 40 caracteres.",
+    "timelineHardSkills": "Technical Skills",
+    "_comentario_timelineSoftSkills": "Título da lista de competências pessoais dentro dessa janela. Máx. 40 caracteres.",
+    "timelineSoftSkills": "Soft Skills",
+    "_comentario_timelineHighlights": "Título da lista de destaques dentro dessa janela. Máx. 40 caracteres.",
+    "timelineHighlights": "Highlights",
+    "_comentario_typeWork": "Etiqueta dos acontecimentos do tipo 'work'. Máx. 40 caracteres.",
+    "typeWork": "Work Experience",
+    "_comentario_typeEducation": "Etiqueta dos acontecimentos do tipo 'education'. Máx. 40 caracteres.",
+    "typeEducation": "Education",
+    "_comentario_typeAchievement": "Etiqueta dos acontecimentos do tipo 'achievement'. Máx. 40 caracteres.",
+    "typeAchievement": "Achievement",
+    "_comentario_typeActivity": "Etiqueta dos acontecimentos do tipo 'activity'. Máx. 40 caracteres.",
+    "typeActivity": "Activity"
+  }
+}
