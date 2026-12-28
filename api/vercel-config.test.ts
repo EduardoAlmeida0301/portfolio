@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 /** Garante que a configuração que vai para a Vercel mantém todas as proteções. */
 const config = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8")) as {
+  crons: { path: string; schedule: string }[];
   rewrites: { source: string; destination: string }[];
   headers: { source: string; headers: { key: string; value: string }[] }[];
 };
@@ -49,6 +50,11 @@ describe("vercel.json", () => {
 
   it("a área de administração não é indexada", () => {
     expect(headersFor("/admin(.*)")["X-Robots-Tag"]).toMatch(/noindex/);
+  });
+
+  it("consulta a base de dados uma vez por dia, para o Supabase gratuito não a pausar", () => {
+    // o plano Hobby da Vercel só aceita crons diários: minuto e hora fixos
+    expect(config.crons).toEqual([{ path: "/api/content", schedule: expect.stringMatching(/^\d+ \d+ \* \* \*$/) }]);
   });
 
   it("as rotas /api nunca caem na aplicação (SPA)", () => {

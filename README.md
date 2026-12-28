@@ -64,3 +64,5 @@ Os testes E2E recusam correr contra qualquer Supabase que não seja local.
 5. Fazer deploy e abrir `https://<o-teu-site>/admin`.
 
 `vercel.json` aplica CSP restritiva, HSTS, `X-Frame-Options: DENY` e `noindex` no `/admin`.
+
+O plano gratuito do Supabase pausa projetos com pouca atividade na base de dados durante 7 dias. Para o evitar, um cron da Vercel (`crons` em `vercel.json`) lê `/api/content` uma vez por dia. Só corre no deploy de produção.
