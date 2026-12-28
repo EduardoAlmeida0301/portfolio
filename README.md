@@ -12,7 +12,7 @@ O site já não é estático: todo o conteúdo (textos, projetos, percurso, cont
 
 ### Como funciona
 - O conteúdo é um documento JSON validado (`shared/content.ts`) guardado em `site_content`, com histórico das últimas 30 versões.
-- O público lê `/api/content` (cache de CDN de 30 s). Se a API falhar, o site usa a última cópia válida ou o conteúdo por omissão: nunca fica em branco.
+- O público lê `/api/content` (cache de CDN de 30 s). O site só aparece quando o conteúdo, as fontes e as imagens da página estiverem carregados. Se a API falhar ou não houver conteúdo guardado, mostra uma página de indisponível: nunca o perfil de demonstração.
 - Todas as escritas passam pela API com a chave `service_role` (só no servidor). A base de dados tem RLS: o browser só consegue ler o conteúdo público.
 - Login: email + palavra-passe verificados no Supabase Auth; o servidor emite um cookie próprio `HttpOnly`, `SameSite=Strict`, 8 h, revogável. Só o email `ADMIN_EMAIL` entra. Limite de tentativas por IP e por conta.
 - Uploads: máx. 4 MB, tipo verificado pelos bytes (JPG/PNG/WebP/GIF/PDF; SVG recusado), nome gerado no servidor.
@@ -44,7 +44,7 @@ O repositório traz um perfil **fictício** completo (Alex Moreira: foto, 7 proj
 - Há testes automáticos para tudo isto (`e2e/security.spec.ts`, `tests/integration/*`, `api/*.test.ts`), incluindo ataques diretos ao Supabase com a chave pública.
 
 ### Desempenho
-O JavaScript inicial da página pública ronda os 130 KB (comprimido): o painel, a página de projeto e o 404 são descarregados só quando precisam, as animações usam só o essencial do `framer-motion`, as bibliotecas grandes ficam em ficheiros próprios com cache longo (`/assets` é `immutable`) e as imagens abaixo da dobra carregam só quando se aproximam. `e2e/performance.spec.ts` falha se o orçamento (tamanho, CLS, LCP) for ultrapassado.
+O JavaScript inicial da página pública ronda os 130 KB (comprimido): o painel, a página de projeto e o 404 são descarregados só quando precisam, as animações usam só o essencial do `framer-motion`, as bibliotecas grandes ficam em ficheiros próprios com cache longo (`/assets` é `immutable`) e o ecrã de carregamento só sai quando as imagens da página tiverem chegado (no máximo 15 s). `e2e/performance.spec.ts` falha se o orçamento (tamanho, CLS, LCP) for ultrapassado.
 
 ### Testes
 ```bash

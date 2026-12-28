@@ -1,9 +1,11 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { siteContentSchema, type SiteContent } from "@shared/content";
-import { defaultContent } from "@shared/defaultContent";
+import { Button } from "@/components/ui/button";
+import { preloadPage } from "@/content/preload";
 import { fetchPublicContent } from "@/lib/api";
 
-const CACHE_KEY = "portfolio:content:v1";
+/** Tempo máximo por tentativa: a API não pode deixar o site a carregar para sempre. */
+const REQUEST_TIMEOUT_MS = 15_000;
 
 const ContentContext = createContext<SiteContent | null>(null);
 
@@ -11,26 +13,6 @@ const ContentContext = createContext<SiteContent | null>(null);
 export const StaticContentProvider = ({ content, children }: { content: SiteContent; children: ReactNode }) => (
   <ContentContext.Provider value={content}>{children}</ContentContext.Provider>
 );
-
-/** Última versão válida guardada no browser: o site abre instantaneamente. */
-const readCache = (): SiteContent | undefined => {
-  try {
-    const raw = window.localStorage.getItem(CACHE_KEY);
-    if (!raw) return undefined;
-    const parsed = siteContentSchema.safeParse(JSON.parse(raw));
-    return parsed.success ? parsed.data : undefined;
-  } catch {
-    return undefined;
-  }
-};
-
-const writeCache = (content: SiteContent): void => {
-  try {
-    window.localStorage.setItem(CACHE_KEY, JSON.stringify(content));
-  } catch {
-    /* quota cheia ou modo privado: ignora */
-  }
-};
 
 const LoadingScreen = () => (
   <div
@@ -44,28 +26,50 @@ const LoadingScreen = () => (
   </div>
 );
 
+const UnavailableScreen = () => (
+  <main
+    className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 px-6 text-center"
+    data-testid="content-unavailable"
+  >
+    <h1 className="text-2xl md:text-3xl font-bold">Site temporarily unavailable</h1>
+    <p className="text-muted-foreground">Please try again in a few minutes.</p>
+    <Button onClick={() => window.location.reload()}>Try again</Button>
+  </main>
+);
+
 /**
- * Carrega o conteúdo da API. Se falhar (API em baixo, sem rede), usa a cópia
- * local ou o conteúdo por omissão: o site nunca fica em branco.
+ * Só mostra o site quando o conteúdo, as fontes e as imagens da página estiverem
+ * prontos. Se a API falhar, mostra a página de indisponível: nunca conteúdo de
+ * substituição (o perfil de demonstração é só para desenvolvimento).
  */
 export const ContentProvider = ({ children }: { children: ReactNode }) => {
-  const cached = useMemo(readCache, []);
-  const [content, setContent] = useState<SiteContent | undefined>(cached);
+  const [content, setContent] = useState<SiteContent>();
   const [failed, setFailed] = useState(false);
 
-  // Mostra já a cópia local (se existir) e reconfirma com o servidor em segundo plano.
   useEffect(() => {
     const controller = new AbortController();
     let retry: ReturnType<typeof setTimeout> | undefined;
 
+    const request = async (): Promise<SiteContent> => {
+      const attempt = new AbortController();
+      const cancel = () => attempt.abort();
+      controller.signal.addEventListener("abort", cancel);
+      const timeout = setTimeout(cancel, REQUEST_TIMEOUT_MS);
+      try {
+        const { content: received } = await fetchPublicContent(attempt.signal);
+        // Nunca confia cegamente na resposta.
+        return siteContentSchema.parse(received);
+      } finally {
+        clearTimeout(timeout);
+        controller.signal.removeEventListener("abort", cancel);
+      }
+    };
+
     const load = async (attempt: number): Promise<void> => {
       try {
-        const { content: received } = await fetchPublicContent(controller.signal);
-        // Nunca confia cegamente na resposta: conteúdo inválido cai para a cópia local ou o conteúdo por omissão.
-        const valid = siteContentSchema.parse(received);
-        setContent(valid);
-        setFailed(false);
-        writeCache(valid);
+        const valid = await request();
+        await preloadPage(valid, window.location.pathname);
+        if (!controller.signal.aborted) setContent(valid);
       } catch {
         if (controller.signal.aborted) return;
         if (attempt < 1) retry = setTimeout(() => void load(attempt + 1), 1000);
@@ -81,7 +85,7 @@ export const ContentProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   if (content) return <ContentContext.Provider value={content}>{children}</ContentContext.Provider>;
-  if (failed) return <ContentContext.Provider value={defaultContent}>{children}</ContentContext.Provider>;
+  if (failed) return <UnavailableScreen />;
   return <LoadingScreen />;
 };
 
@@ -104,13 +108,4 @@ export const useDocumentMeta = (): void => {
     set('meta[property="og:title"]', "content", meta.title);
     set('meta[property="og:description"]', "content", meta.description);
   }, [meta]);
-};
-
-/** Esquece a cópia local (chamado depois de guardar no admin, para o site mostrar já a versão nova). */
-export const clearContentCache = (): void => {
-  try {
-    window.localStorage.removeItem(CACHE_KEY);
-  } catch {
-    /* ignora */
-  }
 };

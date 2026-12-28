@@ -3,7 +3,6 @@ import { AlertTriangle, Check, ExternalLink, FolderKanban, History, Home, Loader
 import { toast } from "sonner";
 import { siteContentSchema, type ContentEnvelope, type SiteContent } from "@shared/content";
 import { ApiRequestError } from "@/lib/api";
-import { clearContentCache } from "@/content/ContentProvider";
 import { Button } from "@/components/ui/button";
 import {
   AlertDialog,
@@ -165,7 +164,6 @@ const Editor = ({ email, onSessionExpired, onLogout, recoveredNotice }: Dashboar
   const afterSave = useCallback(
     (saved: ContentEnvelope) => {
       commit(saved);
-      clearContentCache();
     },
     [commit],
   );

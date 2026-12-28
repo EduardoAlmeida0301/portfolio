@@ -103,7 +103,10 @@ export const createApi = (deps: ApiDeps) => {
 
   /* ------------------------------ conteúdo --------------------------------- */
 
-  /** Valida o que veio da BD; se estiver corrompido, cai para o default (o site nunca parte). */
+  /**
+   * Para o painel de administração: valida o que veio da BD; se não houver nada ou
+   * estiver corrompido, parte do default para se poder corrigir. O público nunca o vê.
+   */
   const toEnvelope = (row: StoredRow | null): ContentEnvelope => {
     if (!row) return { revision: 0, updatedAt: null, content: defaultContent };
     const parsed = siteContentSchema.safeParse(row.content);
@@ -114,15 +117,17 @@ export const createApi = (deps: ApiDeps) => {
     return { revision: row.revision, updatedAt: row.updated_at, content: parsed.data };
   };
 
-  const loadContent = async (client: SupabaseClient): Promise<ContentEnvelope> => {
+  const fetchRow = async (client: SupabaseClient): Promise<StoredRow | null> => {
     const { data, error } = await client
       .from("site_content")
       .select("content, revision, updated_at")
       .eq("id", 1)
       .maybeSingle();
     if (error) throw new ApiError(503, "storage_unavailable", "Base de dados indisponível.");
-    return toEnvelope(data as StoredRow | null);
+    return data as StoredRow | null;
   };
+
+  const loadContent = async (client: SupabaseClient): Promise<ContentEnvelope> => toEnvelope(await fetchRow(client));
 
   /** Guarda o conteúdo (validado) com controlo de concorrência. */
   const saveContent = async (
@@ -299,8 +304,13 @@ export const createApi = (deps: ApiDeps) => {
 
   const publicContent = safely(async (req) => {
     assertMethod(req, ["GET"]);
-    const envelope = await loadContent(admin);
-    return json(200, envelope, {
+    const row = await fetchRow(admin);
+    // Sem conteúdo válido o site mostra "indisponível", nunca o perfil de demonstração.
+    if (!row || !siteContentSchema.safeParse(row.content).success) {
+      console.error("[api] sem conteúdo válido para publicar");
+      throw new ApiError(503, "content_unavailable", "Conteúdo indisponível.");
+    }
+    return json(200, toEnvelope(row), {
       // Browsers reconfirmam sempre; só a CDN da Vercel guarda 30 s (e serve versão antiga enquanto atualiza).
       "Cache-Control": "public, max-age=0, must-revalidate",
       "Vercel-CDN-Cache-Control": "max-age=30, stale-while-revalidate=300",

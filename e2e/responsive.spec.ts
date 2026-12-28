@@ -1,4 +1,4 @@
-import { expect, firstProject, openAdmin, resetDatabase, test } from "./fixtures";
+import { expect, firstProject, openAdmin, publishContent, resetDatabase, test } from "./fixtures";
 import type { Page } from "@playwright/test";
 
 test.beforeEach(async () => {
@@ -12,6 +12,7 @@ const noHorizontalOverflow = async (page: Page) => {
 
 test.describe("responsivo", () => {
   test("site público sem scroll horizontal", async ({ page }) => {
+    await publishContent();
     for (const url of ["/", `/project/${firstProject.id}`]) {
       await page.goto(url);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

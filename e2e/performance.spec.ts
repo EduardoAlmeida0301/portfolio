@@ -5,13 +5,14 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
-import { expect, resetDatabase, site, test } from "./fixtures";
+import { expect, publishContent, resetDatabase, site, test } from "./fixtures";
 
 const DIST = join(process.cwd(), "dist");
 const gz = (file: string) => gzipSync(readFileSync(join(DIST, file))).byteLength;
 
 test.beforeEach(async () => {
   await resetDatabase();
+  await publishContent();
 });
 
 test.describe("tamanho do que o visitante descarrega", () => {
@@ -76,23 +77,19 @@ test.describe("estabilidade visual e velocidade", () => {
     expect(lcp, `LCP ${Math.round(lcp)} ms`).toBeLessThan(2500);
   });
 
-  test("com a API em baixo o site continua a abrir (conteúdo local por omissão)", async ({ page }) => {
+  test("com a API em baixo a página de indisponível aparece depressa", async ({ page }) => {
     await page.route("**/api/content", (route) => route.abort());
     const started = Date.now();
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(site.hero.name, { timeout: 8000 });
+    await expect(page.getByTestId("content-unavailable")).toBeVisible({ timeout: 8000 });
     expect(Date.now() - started).toBeLessThan(8000);
   });
 
-  test("as imagens abaixo da dobra são carregadas só quando se aproximam", async ({ page }) => {
-    const images: string[] = [];
-    page.on("request", (request) => request.resourceType() === "image" && images.push(request.url()));
+  test("as imagens da página já estão descarregadas quando o site aparece", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await page.waitForTimeout(800);
+    const loaded = await page.evaluate(() => performance.getEntriesByType("resource").map((entry) => entry.name));
     const lastProjectImage = site.projects[site.projects.length - 1]!.image;
-    expect(images.some((url) => url.endsWith(lastProjectImage))).toBe(false);
-    await page.locator("#projects article").last().scrollIntoViewIfNeeded();
-    await expect.poll(() => images.some((url) => url.endsWith(lastProjectImage))).toBe(true);
+    expect(loaded.some((url) => url.endsWith(lastProjectImage))).toBe(true);
   });
 });

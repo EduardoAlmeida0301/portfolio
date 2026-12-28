@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
-import { clearContentCache } from "@/content/ContentProvider";
 import { adminApi } from "./adminApi";
 import { Dashboard } from "./Dashboard";
 import { LoginPage } from "./LoginPage";
@@ -54,7 +53,6 @@ const AdminApp = () => {
     try {
       await adminApi.logout();
     } finally {
-      clearContentCache();
       setAuth({ status: "anonymous" });
     }
   }, []);

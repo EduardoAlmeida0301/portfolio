@@ -4,7 +4,7 @@
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { credentials, db, expect, firstProject, openAdmin, resetDatabase, site, test } from "./fixtures";
+import { credentials, db, expect, firstProject, openAdmin, publishContent, resetDatabase, site, test } from "./fixtures";
 
 const DIST = join(process.cwd(), "dist");
 
@@ -130,13 +130,14 @@ test.describe("nada de privado exposto", () => {
   });
 
   test("a página pública não aponta para a área de administração", async ({ page }) => {
+    await publishContent();
     await page.goto("/");
     await expect(page.locator("#projects article")).toHaveCount(site.projects.length);
     await expect(page.locator('a[href*="admin"]')).toHaveCount(0);
     expect(await page.content()).not.toMatch(/href="[^"]*admin/i);
     expect(await page.evaluate(() => document.cookie)).toBe("");
-    // só guarda preferências públicas (tema e cópia do conteúdo público), nada de sessão
-    expect(await page.evaluate(() => Object.keys(window.localStorage).sort())).toEqual(["portfolio:content:v1", "theme"]);
+    // só guarda preferências públicas (tema), nada de sessão
+    expect(await page.evaluate(() => Object.keys(window.localStorage).sort())).toEqual(["theme"]);
     expect(await page.evaluate(() => Object.keys(window.sessionStorage))).toEqual([]);
   });
 });

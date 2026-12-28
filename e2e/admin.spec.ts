@@ -1,4 +1,4 @@
-import { db, expect, firstProject, openAdmin, resetDatabase, save, site, test } from "./fixtures";
+import { db, expect, firstProject, openAdmin, publishContent, resetDatabase, save, site, test } from "./fixtures";
 
 const projectCount = site.projects.length;
 import type { Page } from "@playwright/test";
@@ -196,9 +196,11 @@ test.describe("projetos", () => {
 
 test.describe("percurso, textos e outras secções", () => {
   test("esconder um item do percurso retira-o do site", async ({ page, browser }) => {
+    await publishContent();
     await openAdmin(page, "Percurso");
     const visitor = await (await browser.newContext()).newPage();
     await visitor.goto("/");
+    await expect(visitor.getByRole("heading", { level: 1 })).toBeVisible();
     const before = await visitor.locator("#journey").getByRole("heading", { level: 4 }).count();
 
     await page.getByRole("button", { name: new RegExp(site.timeline[0]!.title) }).first().click();
@@ -206,6 +208,7 @@ test.describe("percurso, textos e outras secções", () => {
     await save(page);
 
     await visitor.goto("/");
+    await expect(visitor.getByRole("heading", { level: 1 })).toBeVisible();
     expect(await visitor.locator("#journey").getByRole("heading", { level: 4 }).count()).toBe(before - 1);
     await visitor.close();
   });

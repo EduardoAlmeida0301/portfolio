@@ -24,6 +24,12 @@ export const resetDatabase = async (): Promise<void> => {
   await admin.rpc("bump_admin_session_version");
 };
 
+/** Publica o conteúdo de demonstração: sem conteúdo guardado o site público fica indisponível. */
+export const publishContent = async (): Promise<void> => {
+  const { error } = await db().rpc("save_site_content", { p_expected_revision: 0, p_content: site, p_user: "e2e" });
+  if (error) throw new Error(error.message);
+};
+
 export const login = async (page: Page, password = credentials.password): Promise<void> => {
   await page.goto("/admin");
   await page.getByLabel("Email").fill(credentials.email);

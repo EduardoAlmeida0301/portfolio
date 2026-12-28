@@ -1,4 +1,5 @@
-import { expect, firstProject, mixedCaseProject, resetDatabase, site, test } from "./fixtures";
+import type { Page } from "@playwright/test";
+import { expect, firstProject, mixedCaseProject, publishContent, resetDatabase, site, test } from "./fixtures";
 
 const heroHeading = `${site.hero.name}.`;
 const projectCount = site.projects.length;
@@ -6,6 +7,7 @@ const github = site.contact.links.find((l) => l.platform === "github")!;
 
 test.beforeEach(async () => {
   await resetDatabase();
+  await publishContent();
 });
 
 test.describe("site público", () => {
@@ -80,27 +82,44 @@ test.describe("site público", () => {
     await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
   });
 
-  test("continua a funcionar se a API estiver em baixo (usa o conteúdo por omissão)", async ({ page }) => {
+  const unavailable = async (page: Page) => {
+    await expect(page.getByRole("heading", { name: "Site temporarily unavailable" })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(site.hero.name)).toHaveCount(0);
+  };
+
+  test("mostra a página de indisponível se a API estiver em baixo", async ({ page }) => {
     await page.route("**/api/content", (route) => route.abort("connectionrefused"));
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(heroHeading);
-    await expect(page.locator("#projects article")).toHaveCount(projectCount);
+    await unavailable(page);
   });
 
-  test("continua a funcionar se a API devolver erro 503", async ({ page }) => {
+  test("mostra a página de indisponível se a API devolver 503", async ({ page }) => {
     await page.route("**/api/content", (route) => route.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(heroHeading);
+    await unavailable(page);
   });
 
-  test("ignora conteúdo corrompido vindo da API e mantém o site de pé", async ({ page }) => {
+  test("não mostra conteúdo corrompido vindo da API", async ({ page }) => {
     await page.route("**/api/content", (route) =>
       route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ revision: 1, updatedAt: null, content: { lixo: true } }) }),
     );
     await page.goto("/");
-    // Conteúdo inválido não passa a validação do cliente: cai para o conteúdo por omissão.
+    await unavailable(page);
+  });
+
+  test("o ecrã de carregamento só sai quando as imagens chegam", async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route(`**${site.about.photo.src}`, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page.getByTestId("content-loading")).toBeVisible();
+    await page.waitForTimeout(1000);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(0);
+    release();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(heroHeading);
-    await expect(page.locator("#projects article")).toHaveCount(projectCount);
   });
 
   test("não há ligação para a área de administração em lado nenhum", async ({ page }) => {

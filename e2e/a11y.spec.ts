@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, firstProject, openAdmin, resetDatabase, site, test } from "./fixtures";
+import { expect, firstProject, openAdmin, publishContent, resetDatabase, site, test } from "./fixtures";
 import type { Page } from "@playwright/test";
 
 test.beforeEach(async () => {
@@ -14,13 +14,21 @@ const audit = async (page: Page, label: string) => {
 
 test.describe("acessibilidade (axe, WCAG 2.1 AA)", () => {
   test("página inicial", async ({ page }) => {
+    await publishContent();
     await page.goto("/");
     await expect(page.locator("#projects article")).toHaveCount(site.projects.length);
     await page.waitForTimeout(1200); // animações de entrada
     await audit(page, "/");
   });
 
+  test("página de indisponível", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByTestId("content-unavailable")).toBeVisible({ timeout: 20_000 });
+    await audit(page, "indisponível");
+  });
+
   test("página de projeto", async ({ page }) => {
+    await publishContent();
     await page.goto(`/project/${firstProject.id}`);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await page.waitForTimeout(2500); // deixa terminar as animações de entrada

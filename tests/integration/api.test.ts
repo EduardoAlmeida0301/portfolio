@@ -37,15 +37,14 @@ const put = (body: unknown, options: { cookie?: string | null; headers?: Record<
   );
 
 describe("GET /api/content (público)", () => {
-  it("devolve o conteúdo por omissão com revisão 0 quando a BD está vazia", async () => {
+  it("responde 503 quando a BD está vazia, sem publicar o perfil de demonstração", async () => {
     const response = await h.api.publicContent(request("/api/content"));
-    const body = await bodyOf(response);
-    expect(response.status).toBe(200);
-    expect(body.revision).toBe(0);
-    expect(body.content.hero.name).toBe(defaultContent.hero.name);
+    expect(response.status).toBe(503);
+    expect(JSON.stringify(await bodyOf(response))).not.toContain(defaultContent.hero.name);
   });
 
   it("é cacheável pela CDN, mas o browser reconfirma sempre, e não expõe cookies", async () => {
+    await h.deps.admin.from("site_content").insert({ id: 1, content: defaultContent, revision: 1 });
     const response = await h.api.publicContent(request("/api/content"));
     expect(response.headers.get("vercel-cdn-cache-control")).toContain("max-age=30");
     expect(response.headers.get("cache-control")).toBe("public, max-age=0, must-revalidate");
@@ -57,11 +56,10 @@ describe("GET /api/content (público)", () => {
     expect(response.status).toBe(405);
   });
 
-  it("cai para o default se o conteúdo guardado estiver corrompido", async () => {
+  it("responde 503 se o conteúdo guardado estiver corrompido", async () => {
     await h.deps.admin.from("site_content").insert({ id: 1, content: { lixo: true }, revision: 3 });
-    const body = await bodyOf(await h.api.publicContent(request("/api/content")));
-    expect(body.revision).toBe(3);
-    expect(body.content.hero.name).toBe(defaultContent.hero.name);
+    const response = await h.api.publicContent(request("/api/content"));
+    expect(response.status).toBe(503);
   });
 });
 
